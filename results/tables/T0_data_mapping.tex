@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{Raw columns used for each role, and the heat-channel plausibility gate.}
+\label{tab:T0_data_mapping}
+\begin{tabular}{lll}
+\toprule
+Facility & Role & Source \\
+\midrule
+Frontier & time & Date/Time \\
+Frontier & compute & Frontier Compute Power \\
+Frontier & accessory & Frontier Facility accessory Power \\
+Frontier & total & Frontier Total Power \\
+Frontier & heat & column: Overall\_WasteHeat \\
+Frontier & pue & None \\
+Frontier & heat candidate (median heat/IT) & column: Overall\_WasteHeat: 0.808 \\
+Frontier & heat candidate (median heat/IT) & sum of 3 subloop columns: 0.808 \\
+Frontier & heat candidate (median heat/IT) & flow x delta-T (water, rho*cp): 1.820 \\
+Frontier & thermal balance used & True \\
+\bottomrule
+\end{tabular}
+\end{table}

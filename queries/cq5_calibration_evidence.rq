@@ -1,0 +1,14 @@
+# CQ5. Which calibration evidence supports each meter prior?
+# Purpose: certificate audit.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX dcf:  <https://w3id.org/dcfidelity/ns#>
+
+SELECT ?estimate ?calibration ?accuracyClassPct ?ageYears WHERE {
+  ?estimate prov:wasGeneratedBy ?activity .
+  ?activity prov:used ?calibration .
+  ?calibration a dcf:CalibrationEvidence ;
+               dcf:accuracyClassPct ?accuracyClassPct ;
+               dcf:calibrationAgeYears ?ageYears .
+}

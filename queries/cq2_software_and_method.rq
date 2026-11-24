@@ -1,0 +1,15 @@
+# CQ2. Which software version and method produced each PUE estimate?
+# Purpose: reproducibility.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX dcf:  <https://w3id.org/dcfidelity/ns#>
+
+SELECT ?estimate ?method ?codeHash WHERE {
+  ?estimate a dcf:MetricEstimate ;
+            prov:wasGeneratedBy ?activity .
+  ?activity dcf:method ?method ;
+            prov:wasAssociatedWith ?agent .
+  ?agent dcf:estimatorCodeHash ?codeHash .
+  FILTER(CONTAINS(STR(?estimate), "/PUE"))
+}

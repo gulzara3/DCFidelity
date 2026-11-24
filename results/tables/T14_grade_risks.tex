@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering\small
+\caption{Grade-assignment risks in the grid (%): simple vs guarded acceptance.}
+\label{tab:T14_grade_risks}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Metric & Method & n & Wrong\_simple & Consumer\_simple & Producer\_simple & Wrong\_guarded & Consumer\_guarded & Producer\_guarded & Undecidable95 & Mean\_P\_true\_grade \\
+\midrule
+PUE & B0 naive & 11880 & 24.60 & 15.19 & 9.40 & NaN & NaN & NaN & NaN & NaN \\
+PUE & B1 GUM nameplate & 11880 & 24.60 & 15.19 & 9.40 & 26.54 & 8.80 & 17.74 & 31.91 & 0.74 \\
+PUE & B2 twin, electrical only & 11880 & 15.14 & 4.79 & 10.35 & 33.66 & 2.05 & 31.62 & 62.22 & 0.77 \\
+PUE & Proposed twin & 11880 & 15.18 & 4.81 & 10.36 & 33.68 & 2.09 & 31.59 & 62.17 & 0.77 \\
+PUE & Proposed, flat priors & 11880 & 16.28 & 5.18 & 11.10 & 33.73 & 2.02 & 31.71 & 62.87 & 0.76 \\
+PUE & Proposed, no alignment & 11880 & 15.22 & 4.73 & 10.49 & 33.67 & 2.03 & 31.64 & 62.24 & 0.77 \\
+PUE & Proposed, no gross-error test & 11880 & 15.20 & 4.85 & 10.35 & 33.54 & 2.10 & 31.45 & 62.01 & 0.77 \\
+PUE & Proposed, certificates trusted & 11880 & 18.03 & 8.76 & 9.27 & 26.62 & 2.82 & 23.80 & 47.35 & 0.78 \\
+PUE & Proposed, thermal balance always on & 11880 & 15.52 & 5.18 & 10.35 & 33.92 & 2.31 & 31.61 & 61.91 & 0.76 \\
+PUE & Proposed + water balance & 11880 & 15.23 & 4.83 & 10.40 & 33.70 & 2.03 & 31.67 & 62.31 & 0.77 \\
+WUE & B0 naive & 9900 & 3.85 & 3.85 & 0.00 & NaN & NaN & NaN & NaN & NaN \\
+WUE & B1 GUM nameplate & 9900 & 3.85 & 3.85 & 0.00 & 0.91 & 0.91 & 0.00 & 9.13 & 0.96 \\
+WUE & B2 twin, electrical only & 9900 & 1.53 & 1.53 & 0.00 & 0.07 & 0.07 & 0.00 & 17.00 & 0.96 \\
+WUE & Proposed twin & 9900 & 1.49 & 1.49 & 0.00 & 0.07 & 0.07 & 0.00 & 17.00 & 0.96 \\
+WUE & Proposed, flat priors & 9900 & 2.29 & 2.29 & 0.00 & 0.00 & 0.00 & 0.00 & 20.00 & 0.92 \\
+WUE & Proposed, no alignment & 9900 & 1.48 & 1.48 & 0.00 & 0.07 & 0.07 & 0.00 & 16.83 & 0.96 \\
+WUE & Proposed, no gross-error test & 9900 & 1.62 & 1.62 & 0.00 & 0.12 & 0.12 & 0.00 & 15.66 & 0.96 \\
+WUE & Proposed, certificates trusted & 9900 & 2.75 & 2.75 & 0.00 & 0.11 & 0.11 & 0.00 & 12.27 & 0.96 \\
+WUE & Proposed, thermal balance always on & 9900 & 1.69 & 1.69 & 0.00 & 0.07 & 0.07 & 0.00 & 17.46 & 0.96 \\
+WUE & Proposed + water balance & 9900 & 2.41 & 2.41 & 0.00 & 0.09 & 0.09 & 0.00 & 19.14 & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}

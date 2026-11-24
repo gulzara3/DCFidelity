@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering\small
+\caption{WUE grading at SIM-HYB-PAR (true WUE 0.410 L/kWh, 2.5% above the 0.4 class limit): error (mL/kWh) and grade risks (%) by fault group. IT-meter faults shift WUE through the shared IT denominator.}
+\label{tab:T14b_wue_boundary}
+\begin{tabular}{llrrrrrr}
+\toprule
+Fault\_group & method & n & WUE\_MAE & Wrong & Consumer & Wrong\_guarded & Undecidable95 \\
+\midrule
+IT-meter faults & B0 & 1380 & 8.27 & 20.87 & NaN & NaN & NaN \\
+IT-meter faults & B1 & 1380 & 8.27 & 20.87 & 20.87 & 5.65 & 46.09 \\
+IT-meter faults & B2 & 1380 & 5.32 & 7.61 & 7.61 & 0.36 & 85.14 \\
+IT-meter faults & P & 1380 & 5.33 & 7.46 & 7.46 & 0.36 & 84.64 \\
+IT-meter faults & P-cert & 1380 & 6.34 & 15.00 & 15.00 & 0.65 & 62.61 \\
+IT-meter faults & P-water & 1380 & 5.66 & 12.25 & 12.25 & 0.43 & 95.65 \\
+no fault & B0 & 60 & 5.52 & 10.00 & NaN & NaN & NaN \\
+no fault & B1 & 60 & 5.52 & 10.00 & 10.00 & 0.00 & 41.67 \\
+no fault & B2 & 60 & 4.88 & 6.67 & 6.67 & 0.00 & 81.67 \\
+no fault & P & 60 & 4.87 & 6.67 & 6.67 & 0.00 & 86.67 \\
+no fault & P-cert & 60 & 4.87 & 6.67 & 6.67 & 0.00 & 53.33 \\
+no fault & P-water & 60 & 5.16 & 10.00 & 10.00 & 0.00 & 96.67 \\
+other faults & B0 & 540 & 6.76 & 16.11 & NaN & NaN & NaN \\
+other faults & B1 & 540 & 6.76 & 16.11 & 16.11 & 2.22 & 45.00 \\
+other faults & B2 & 540 & 5.25 & 7.78 & 7.78 & 0.37 & 85.00 \\
+other faults & P & 540 & 5.26 & 7.59 & 7.59 & 0.37 & 85.74 \\
+other faults & P-cert & 540 & 5.68 & 11.30 & 11.30 & 0.37 & 59.07 \\
+other faults & P-water & 540 & 5.61 & 11.85 & 11.85 & 0.56 & 95.74 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+# Local runs of the pipeline (raw downloads, checkpoints, outputs)
+runs/
+DCFidelity/
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{Facilities used in the experiment and their true metrics.}
+\label{tab:T1_facilities}
+\begin{tabular}{llllrrrlrlrlrr}
+\toprule
+Facility & Type & Archetype & Window & Days & IT\_mean\_kW & PUE & PUE\_grade & WUE\_L\_per\_kWh & WUE\_grade & CUE\_kg\_per\_kWh & Heat\_channel & Truth\_imputed\_pct & Surrogate \\
+\midrule
+Frontier & real & Exascale warm-water liquid (real) & 2023-01-01 to 2023-12-31 & 365 & 11591.619 & 1.052 & A & NaN & - & 0.396 & real & 5.080 & False \\
+SIM-EVAP-FRA & sim & AIR\_CHW\_EVAP & 2023-01-01 to 2023-12-31 & 365 & 1218.734 & 1.264 & C & 1.552 & G & 0.479 & simulated & 0.000 & False \\
+SIM-HYB-MAD & sim & HYBRID\_ADIABATIC & 2023-01-01 to 2023-12-31 & 365 & 1355.976 & 1.301 & C & 0.238 & C & 0.200 & simulated & 0.000 & False \\
+SIM-LIQ-STO & sim & LIQ\_DRY & 2023-01-01 to 2023-12-31 & 365 & 1305.295 & 1.130 & A & 0.061 & A & 0.044 & simulated & 0.000 & False \\
+SIM-ECON-MIL & sim & AIR\_ECON & 2023-01-01 to 2023-12-31 & 365 & 1340.440 & 1.249 & B & 0.159 & B & 0.411 & none & 0.000 & False \\
+SIM-HYB-PAR & sim & HYBRID\_ADIABATIC & 2023-01-01 to 2023-12-31 & 365 & 1316.538 & 1.266 & C & 0.410 & D & 0.060 & simulated & 0.000 & False \\
+\bottomrule
+\end{tabular}
+\end{table}

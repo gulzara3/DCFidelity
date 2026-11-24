@@ -1,0 +1,92 @@
+% Algorithm 1 in IEEE algorithmic style.
+% Paste the algorithm environment into an IEEEtran or Elsevier (elsarticle) manuscript.
+% Required packages: algorithm, algpseudocode, amsmath, amssymb, bm.
+\documentclass[10pt]{article}
+\usepackage[paperwidth=17.2cm,paperheight=27.9cm,margin=0.6cm]{geometry}
+\usepackage{mathptmx}            % Times, as in IEEE and Elsevier typesetting
+\usepackage{amsmath,amssymb,bm}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algnewcommand\algorithmicparams{\textbf{Parameters:}}
+\algnewcommand\Params{\item[\algorithmicparams]}
+\algnewcommand{\Stage}[1]{\Statex \hspace*{-\algorithmicindent}\textit{#1}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1:}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$~\textit{#1}}
+\newcommand{\Eq}[1]{Eq.~(#1)}
+\newcommand{\Eqs}[1]{Eqs.~(#1)}
+\newcommand{\rmsub}[1]{_{\mathrm{#1}}}
+
+\begin{document}
+\begin{algorithm}[H]
+\caption{Fault-aware in-situ reconciliation for one facility-year}
+\label{alg:twin}
+\begin{algorithmic}[1]
+\Require readings $\mathbf{Y}=\{y_s(t)\}_{s\in\mathcal{S},\,t\in\mathcal{T}}$; fidelity profiles $\mathcal{F}=\{(c_s,a_s)\}_{s\in\mathcal{S}}$; topology $T\in\{\mathrm{A},\mathrm{B}\}$; weather $\mathbf{u}_t$; hourly emission factors $e_t$
+\Params $L\rmsub{max}=8$, $\gamma=0.05$, $\sigma\rmsub{w}=0.05$, $\Lambda=\{0.03,0.10,0.50\}$, $\bm{\omega}=(0.50,0.35,0.15)$, $K=6$, $J=4000$, $\sigma\rmsub{sys}=0.05$, $\sigma\rmsub{h}=0.02$
+\Ensure metric draws $\{\bm{\theta}^{(j)}\}_{j=1}^{J}$, fault flags $\mathcal{G}$, clock lags $\{\kappa_s\}$, provenance graph $\mathcal{P}$
+\Stage{Stage 1: clock alignment, priors and balance rows}
+\State $r \gets$ first available stream of $(\mathrm{INC},\,\mathrm{UPS},\,H)$ \Comment{reference stream}
+\For{$s \in \mathcal{S}\setminus\{r\}$}
+  \State $R_s(\ell) \gets \operatorname{corr}\!\big(\Delta y_r(t),\,\Delta y_s(t+\ell)\big)$ for $\ell\in\{-L\rmsub{max},\dots,L\rmsub{max}\}$
+  \State $\ell^{\star} \gets \arg\max_{\ell} R_s(\ell)$
+  \If{$R_s(\ell^{\star})-R_s(0)>\gamma$}
+    \State $\kappa_s \gets \ell^{\star}$;\quad $y_s(t)\gets y_s(t+\kappa_s)$
+  \Else
+    \State $\kappa_s \gets 0$
+  \EndIf
+\EndFor
+\For{$s\in\mathcal{S}$}
+  \State $\sigma_s^2 \gets (c_s/\sqrt{3})^2+[\rho\,(a_s+0.5)]^2$;\quad $\pi_s\gets\min(0.15,\;0.02+0.02\,a_s)$ \Comment{\Eqs{4}--(5)}
+\EndFor
+\State $\mathcal{D}\gets\{d:\ \text{all intervals of day } d \text{ observed}\}$;\quad $Y_{s,d}\gets\sum_{t\in d} y_s(t)$
+\State assemble $(\mathbf{z},\mathbf{X},\mathbf{V})$ from the electrical, UPS and thermal balances over $\mathcal{D}$ \Comment{\Eqs{7}--(9)}
+\Stage{Stage 2: anchor meter and in-situ calibration}
+\State $s_0 \gets \mathrm{INC}$ if $T=\mathrm{A}$, else $\mathrm{UPS}$ \Comment{anchor keeps $\sigma_{s_0}$}
+\State $\bm{\Sigma}_0^{\mathrm{w}} \gets \operatorname{diag}\!\big(\sigma_{s_0}^2,\ \sigma\rmsub{w}^2\mathbf{1}\big)$;\quad $(\bm{\mu}\rmsub{w},\bm{\Sigma}\rmsub{w}) \gets \Call{Posterior}{\mathbf{z},\mathbf{X},\mathbf{V},\bm{\Sigma}_0^{\mathrm{w}}}$
+\State $\mathcal{I} \gets \big\{s\in\mathcal{S}\rmsub{E}\setminus\{s_0\}:\ \sqrt{[\bm{\Sigma}\rmsub{w}]_{\alpha_s\alpha_s}}<0.02\ \wedge\ \sqrt{[\bm{\Sigma}\rmsub{w}]_{d_s d_s}}<0.01\big\}$ \Comment{\Eq{11}}
+\State $\sigma_s \gets \max(\sigma_s,\,\sigma\rmsub{w})$ for all $s\in\mathcal{I}$
+\If{$\mathrm{IT}\in\mathcal{I}$}
+  \State remove the thermal rows of \Eq{9} from $(\mathbf{z},\mathbf{X},\mathbf{V})$ \Comment{redundancy gate}
+\EndIf
+\Stage{Stage 3: fault hypotheses and model averaging}
+\State $\mathcal{M} \gets \{M_0\}\cup\{M_{s,\ell}: s\in\mathcal{S},\ \ell\in\Lambda\}\cup\{M\rmsub{all}\}$
+\State $p_0 \propto \prod_{s}(1-\pi_s)$;\quad $p_{s,\ell} \gets p_0\,\omega_\ell\,\pi_s/(1-\pi_s)$;\quad $p\rmsub{all} \gets 0.111\,p_0$
+\For{$M_m\in\mathcal{M}$}
+  \State $\bm{\Sigma}_{0,m} \gets \bm{\Sigma}_0$ with the gain variances widened as specified by $M_m$
+  \State $\mathbf{r} \gets \mathbf{z}-\mathbf{X}\bm{\mu}_0$;\quad $\mathbf{S}_m \gets \mathbf{V}+\mathbf{X}\bm{\Sigma}_{0,m}\mathbf{X}^{\top}$
+  \State $\lambda_m \gets \log p_m-\tfrac{1}{2}\big[\mathbf{r}^{\top}\mathbf{S}_m^{-1}\mathbf{r}+\log|2\pi\mathbf{S}_m|\big]$ \Comment{\Eq{13}, Woodbury}
+\EndFor
+\State $w_m \gets \exp(\lambda_m)\big/\sum_{m'}\exp(\lambda_{m'})$;\quad $\mathcal{M}_K \gets$ the $K$ hypotheses with largest $w_m$; renormalise
+\Stage{Stage 4: robust fit of each retained hypothesis}
+\For{$M_m\in\mathcal{M}_K$}
+  \State $\mathbf{H} \gets \mathbf{I}$
+  \Repeat
+    \State $(\bm{\mu}_m,\bm{\Sigma}_m) \gets \Call{Posterior}{\mathbf{z},\mathbf{X},\mathbf{H}^{-1}\mathbf{V},\bm{\Sigma}_{0,m}}$
+    \State $u_i \gets (z_i-\mathbf{x}_i^{\top}\bm{\mu}_m)/\sqrt{V_{ii}}$;\quad $H_{ii} \gets \min\!\big(1,\,2.5/|u_i|\big)$ \Comment{Huber weights}
+  \Until{$\mathbf{H}$ converges}
+  \State $B_m \gets \tilde{\mathbf{r}}_m^{\top}(\mathbf{H}^{-1}\mathbf{V})^{-1}\tilde{\mathbf{r}}_m/(n-p)$, \ $\tilde{\mathbf{r}}_m=\mathbf{z}-\mathbf{X}\bm{\mu}_m$;\quad $\bm{\Sigma}_m \gets \max(1,B_m)\,\bm{\Sigma}_m$ \Comment{Birge}
+\EndFor
+\Stage{Stage 5: uncertainty propagation}
+\For{$j=1,\dots,J$}
+  \State $m_j \sim \mathrm{Cat}\big(\{w_m\}_{M_m\in\mathcal{M}_K}\big)$;\quad $\bm{\beta}^{(j)} \sim \mathcal{N}\big(\bm{\mu}_{m_j},\bm{\Sigma}_{m_j}\big)$
+  \State $\hat{x}_s^{(j)}(t) \gets \exp\!\big(\alpha_s^{(j)}\big)\big[1+d_s^{(j)}\tau(t)\big]\,y_s(t)$ for all $s,t$ \Comment{\Eq{6}}
+  \State rebuild $E\rmsub{TOT}^{(j)}$, $E\rmsub{IT}^{(j)}$, $W^{(j)}$ and $P_{\mathrm{TOT},t}^{(j)}$ from $\{\hat{x}_s^{(j)}(t)\}$
+  \State $\xi^{(j)}\sim\mathcal{N}(0,\sigma\rmsub{sys}^2)$, \ $\zeta_t^{(j)}\sim\mathcal{N}(0,\sigma\rmsub{h}^2)$;\quad $e_t^{(j)} \gets e_t\,(1+\xi^{(j)})(1+\zeta_t^{(j)})$
+  \State $\bm{\theta}^{(j)} \gets \Big(\dfrac{E\rmsub{TOT}^{(j)}}{E\rmsub{IT}^{(j)}},\ \dfrac{W^{(j)}}{E\rmsub{IT}^{(j)}},\ \dfrac{\sum_t e_t^{(j)}P_{\mathrm{TOT},t}^{(j)}\Delta t}{E\rmsub{IT}^{(j)}}\Big)$ \Comment{\Eqs{1}, (14)}
+\EndFor
+\Stage{Stage 6: fault flags and provenance}
+\State $\mathcal{G} \gets \big\{s:\sum_{\ell:\,M_{s,\ell}\in\mathcal{M}_K} w_{s,\ell}>0.5\big\}\ \cup\ \big\{s\in\mathcal{I}: P_{\mathrm{viol},s}>0.95\big\}$ \Comment{\Eq{12}}
+\State $\mathcal{P} \gets \Call{ProvRecord}{\mathbf{Y},\mathcal{F},\text{parameters},\operatorname{hash}(\text{code}),\{\bm{\theta}^{(j)}\},\mathcal{G},\{\kappa_s\}}$ \Comment{PROV-O}
+\State \Return $\{\bm{\theta}^{(j)}\}_{j=1}^{J},\ \mathcal{G},\ \{\kappa_s\},\ \mathcal{P}$
+\Statex
+\Function{Posterior}{$\mathbf{z},\mathbf{X},\mathbf{V},\bm{\Sigma}_0$} \Comment{\Eq{10}}
+  \State $\bm{\Sigma} \gets \big(\mathbf{X}^{\top}\mathbf{V}^{-1}\mathbf{X}+\bm{\Sigma}_0^{-1}\big)^{-1}$;\quad $\bm{\mu} \gets \bm{\Sigma}\big(\mathbf{X}^{\top}\mathbf{V}^{-1}\mathbf{z}+\bm{\Sigma}_0^{-1}\bm{\mu}_0\big)$
+  \State \Return $(\bm{\mu},\bm{\Sigma})$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+\end{document}

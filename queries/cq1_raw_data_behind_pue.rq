@@ -1,0 +1,13 @@
+# CQ1. Which raw data stand behind a reported PUE? (Frontier, topology A)
+# Purpose: traceability for auditors. Follows prov:wasDerivedFrom transitively to source datasets.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX dcf:  <https://w3id.org/dcfidelity/ns#>
+
+SELECT DISTINCT ?dataset ?sha256 WHERE {
+  <https://w3id.org/dcfidelity/run/e89f6761511f/estimate/Frontier/A/PUE> prov:wasDerivedFrom+ ?dataset .
+  ?dataset a prov:Entity .
+  OPTIONAL { ?dataset dcf:sha256 ?sha256 }
+  FILTER(STRSTARTS(STR(?dataset), "https://w3id.org/dcfidelity/run/e89f6761511f/dataset/"))
+}

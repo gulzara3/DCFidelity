@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper (preferred) and this repository."
+title: "DCFidelity: a provenance-aware digital twin for data centre PUE, WUE and CUE ratings"
+version: 1.0.0
+date-released: 2026-11-24
+license: MIT
+repository-code: "https://github.com/gulzara3/DCFidelity"
+type: software
+authors:
+  - family-names: Alam
+    given-names: Gulzar
+    # affiliation: "Your department, university, country"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    # email: "your.email@university.edu"
+keywords:
+  - data centre
+  - power usage effectiveness
+  - measurement uncertainty
+  - digital twin
+  - conformity assessment
+  - data provenance
+  - PROV-O
+preferred-citation:
+  type: article
+  title: "Measurement uncertainty and decision-sufficient metering for data centre sustainability ratings: a provenance-aware digital twin for PUE, WUE and CUE"
+  authors:
+    - family-names: Alam
+      given-names: Gulzar
+  journal: "Applied Energy"
+  status: submitted
+  year: 2026

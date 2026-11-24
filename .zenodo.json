@@ -1,0 +1,12 @@
+{
+  "title": "DCFidelity: a provenance-aware digital twin for data centre PUE, WUE and CUE ratings",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Code, published results and W3C PROV-O evidence graph for the paper 'Measurement uncertainty and decision-sufficient metering for data centre sustainability ratings: a provenance-aware digital twin for PUE, WUE and CUE' (under review). The repository reproduces all tables and figures of the paper.",
+  "creators": [
+    {"name": "Alam, Gulzar"}
+  ],
+  "license": "MIT",
+  "keywords": ["data centre", "PUE", "WUE", "CUE", "measurement uncertainty", "digital twin", "conformity assessment", "data provenance", "PROV-O"],
+  "access_right": "open"
+}

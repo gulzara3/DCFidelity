@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Ablation of the proposed twin (PUE, milli-PUE).}
+\label{tab:T10_ablations}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Variant & MAE & MAE\_no\_fault & Cov95 & Width95 & CRPS & MAE\_clock & MAE\_gross & MAE\_bias\_IT \\
+\midrule
+Proposed twin & 10.71 & 3.32 & 89.45 & 58.03 & 9.68 & 3.38 & 21.90 & 3.50 \\
+Proposed, certificates trusted & 14.25 & 5.30 & 84.86 & 42.74 & 11.40 & 5.29 & 23.49 & 11.62 \\
+Proposed, thermal balance always on & 11.35 & 4.25 & 89.68 & 55.51 & 9.80 & 4.30 & 22.41 & 4.44 \\
+Proposed + water balance & 10.71 & 3.32 & 89.47 & 58.05 & 9.68 & 3.38 & 21.90 & 3.52 \\
+Proposed, flat priors & 11.09 & 3.71 & 90.72 & 61.66 & 9.79 & 3.79 & 22.30 & 3.96 \\
+Proposed, no alignment & 10.82 & 3.32 & 89.18 & 58.30 & 9.77 & 4.20 & 21.89 & 3.49 \\
+Proposed, no gross-error test & 10.90 & 3.34 & 88.15 & 57.45 & 9.77 & 3.39 & 22.87 & 3.49 \\
+B2 twin, electrical only & 10.71 & 3.33 & 88.58 & 57.93 & 9.69 & 3.38 & 21.90 & 3.51 \\
+\bottomrule
+\end{tabular}
+\end{table}

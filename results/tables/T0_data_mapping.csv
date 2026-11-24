@@ -1,0 +1,11 @@
+Facility,Role,Source
+Frontier,time,Date/Time
+Frontier,compute,Frontier Compute Power
+Frontier,accessory,Frontier Facility accessory Power
+Frontier,total,Frontier Total Power
+Frontier,heat,column: Overall_WasteHeat
+Frontier,pue,None
+Frontier,heat candidate (median heat/IT),column: Overall_WasteHeat: 0.808
+Frontier,heat candidate (median heat/IT),sum of 3 subloop columns: 0.808
+Frontier,heat candidate (median heat/IT),"flow x delta-T (water, rho*cp): 1.820"
+Frontier,thermal balance used,True

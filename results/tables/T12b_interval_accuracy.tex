@@ -1,0 +1,39 @@
+\begin{table}[t]
+\centering\small
+\caption{Interval-level PUE accuracy (milli-PUE): hourly and monthly PUE of the reconciled series. Clock alignment matters at the hourly scale; drift correction at the monthly scale.}
+\label{tab:T12b_interval_accuracy}
+\begin{tabular}{llrrrr}
+\toprule
+case & method & Hourly\_PUE\_MAE & Hourly\_PUE\_P95 & Monthly\_PUE\_MAE & Monthly\_PUE\_max \\
+\midrule
+IT drift & B0 & 25.62 & 42.43 & 25.43 & 41.50 \\
+IT drift & B2 & 3.83 & 7.43 & 3.44 & 4.46 \\
+IT drift & P & 4.00 & 7.90 & 3.44 & 4.52 \\
+IT drift & P-noalign & 3.97 & 7.86 & 3.45 & 4.52 \\
+clock offset 1 x 15 min & B0 & 19.04 & 43.00 & 13.67 & 15.31 \\
+clock offset 1 x 15 min & B2 & 3.78 & 7.28 & 3.41 & 3.97 \\
+clock offset 1 x 15 min & P & 3.98 & 7.78 & 3.43 & 4.12 \\
+clock offset 1 x 15 min & P-noalign & 11.10 & 29.17 & 3.18 & 3.87 \\
+clock offset 2 x 15 min & B0 & 26.92 & 69.31 & 13.67 & 15.33 \\
+clock offset 2 x 15 min & B2 & 3.79 & 7.29 & 3.40 & 3.97 \\
+clock offset 2 x 15 min & P & 3.98 & 7.79 & 3.42 & 4.12 \\
+clock offset 2 x 15 min & P-noalign & 20.04 & 53.17 & 4.61 & 5.40 \\
+clock offset 4 x 15 min & B0 & 41.76 & 111.41 & 13.67 & 15.42 \\
+clock offset 4 x 15 min & B2 & 3.78 & 7.28 & 3.40 & 3.97 \\
+clock offset 4 x 15 min & P & 3.97 & 7.77 & 3.42 & 4.12 \\
+clock offset 4 x 15 min & P-noalign & 34.37 & 90.62 & 3.22 & 4.07 \\
+clock offset 8 x 15 min & B0 & 61.14 & 160.75 & 13.67 & 15.56 \\
+clock offset 8 x 15 min & B2 & 3.78 & 7.28 & 3.39 & 3.97 \\
+clock offset 8 x 15 min & P & 3.98 & 7.78 & 3.41 & 4.11 \\
+clock offset 8 x 15 min & P-noalign & 58.07 & 153.11 & 5.97 & 7.15 \\
+no fault & B0 & 13.81 & 18.22 & 13.67 & 15.31 \\
+no fault & B2 & 3.72 & 7.22 & 3.34 & 3.89 \\
+no fault & P & 3.92 & 7.71 & 3.36 & 4.04 \\
+no fault & P-noalign & 3.89 & 7.68 & 3.36 & 4.04 \\
+other faults & B0 & 30.05 & 51.06 & 27.27 & 34.23 \\
+other faults & B2 & 15.76 & 34.17 & 13.56 & 19.20 \\
+other faults & P & 18.22 & 34.49 & 13.57 & 19.30 \\
+other faults & P-noalign & 18.88 & 36.33 & 13.58 & 19.32 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,47 @@
+\begin{table}[t]
+\centering\small
+\caption{Accuracy and calibration when the grid is re-weighted to a realistic fleet (30% of facility-years with a data fault) vs the stress-test design. (Figure F16: B1 shares B0's point estimate; dotted line marks the realistic fleet.)}
+\label{tab:T25_realistic_prevalence}
+\begin{tabular}{lllrrrrr}
+\toprule
+Metric & Fault\_prevalence & Method & MAE & Grade\_wrong & CRPS & Cov95 & Consumer\_risk \\
+\midrule
+PUE & 30\% & B0 naive & 17.120 & 18.736 & NaN & NaN & NaN \\
+PUE & 30\% & B1 GUM nameplate & 17.120 & 18.736 & 13.820 & 58.930 & 11.415 \\
+PUE & 30\% & B2 twin, electrical only & 5.613 & 11.016 & 5.646 & 96.466 & 1.482 \\
+PUE & 30\% & Proposed, certificates trusted & 8.071 & 11.333 & 6.223 & 94.931 & 3.862 \\
+PUE & 30\% & Proposed, flat priors & 5.992 & 12.326 & 5.870 & 97.130 & 1.602 \\
+PUE & 30\% & Proposed twin & 5.604 & 11.026 & 5.644 & 96.737 & 1.490 \\
+PUE & design (97\%) & B0 naive & 24.810 & 24.596 & NaN & NaN & NaN \\
+PUE & design (97\%) & B1 GUM nameplate & 24.810 & 24.596 & 21.166 & 50.960 & 15.194 \\
+PUE & design (97\%) & B2 twin, electrical only & 10.712 & 15.143 & 9.687 & 88.577 & 4.790 \\
+PUE & design (97\%) & Proposed, certificates trusted & 14.248 & 18.030 & 11.401 & 84.857 & 8.763 \\
+PUE & design (97\%) & Proposed, flat priors & 11.091 & 16.279 & 9.792 & 90.724 & 5.177 \\
+PUE & design (97\%) & Proposed twin & 10.711 & 15.177 & 9.680 & 89.453 & 4.815 \\
+WUE & 30\% & B0 naive & 6.317 & NaN & NaN & NaN & NaN \\
+WUE & 30\% & B1 GUM nameplate & 6.317 & NaN & 4.570 & 86.125 & NaN \\
+WUE & 30\% & B2 twin, electrical only & 5.519 & NaN & 4.091 & 99.834 & NaN \\
+WUE & 30\% & Proposed, certificates trusted & 5.448 & NaN & 3.830 & 97.503 & NaN \\
+WUE & 30\% & Proposed, flat priors & 5.492 & NaN & 7.151 & 100.000 & NaN \\
+WUE & 30\% & Proposed twin & 5.522 & NaN & 4.091 & 99.844 & NaN \\
+WUE & design (97\%) & B0 naive & 8.208 & NaN & NaN & NaN & NaN \\
+WUE & design (97\%) & B1 GUM nameplate & 8.208 & NaN & 6.204 & 77.475 & NaN \\
+WUE & design (97\%) & B2 twin, electrical only & 5.825 & NaN & 4.299 & 99.465 & NaN \\
+WUE & design (97\%) & Proposed, certificates trusted & 6.305 & NaN & 4.454 & 96.394 & NaN \\
+WUE & design (97\%) & Proposed, flat priors & 6.082 & NaN & 7.322 & 100.000 & NaN \\
+WUE & design (97\%) & Proposed twin & 5.832 & NaN & 4.302 & 99.495 & NaN \\
+CUE & 30\% & B0 naive & 12.022 & NaN & NaN & NaN & NaN \\
+CUE & 30\% & B1 GUM nameplate & 12.022 & NaN & 8.630 & 92.321 & NaN \\
+CUE & 30\% & B2 twin, electrical only & 11.317 & NaN & 8.079 & 93.432 & NaN \\
+CUE & 30\% & Proposed, certificates trusted & 11.472 & NaN & 8.193 & 93.431 & NaN \\
+CUE & 30\% & Proposed, flat priors & 11.348 & NaN & 8.094 & 93.243 & NaN \\
+CUE & 30\% & Proposed twin & 11.317 & NaN & 8.079 & 93.461 & NaN \\
+CUE & design (97\%) & B0 naive & 12.233 & NaN & NaN & NaN & NaN \\
+CUE & design (97\%) & B1 GUM nameplate & 12.233 & NaN & 8.749 & 90.682 & NaN \\
+CUE & design (97\%) & B2 twin, electrical only & 11.269 & NaN & 8.032 & 93.653 & NaN \\
+CUE & design (97\%) & Proposed, certificates trusted & 11.417 & NaN & 8.138 & 93.030 & NaN \\
+CUE & design (97\%) & Proposed, flat priors & 11.277 & NaN & 8.034 & 93.662 & NaN \\
+CUE & design (97\%) & Proposed twin & 11.269 & NaN & 8.032 & 93.746 & NaN \\
+\bottomrule
+\end{tabular}
+\end{table}

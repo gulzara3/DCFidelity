@@ -1,0 +1,10 @@
+Question,Answers,Query_ms
+CQ1 raw data behind Frontier's PUE (topology A),1,159.7464084625244
+CQ2 software and method that produced each PUE,12,18.326520919799805
+CQ3 dominant uncertainty source per estimate,34,91.89152717590332
+CQ4 grades not decidable at 95%,10,5.7125091552734375
+CQ5 calibration evidence behind each estimate,203,16.506195068359375
+Re-execution: grid tasks reproduced exactly,25/25,
+Graph size (triples),3426,
+Turtle file size (kB),247.0,
+Graph build time (s),0.85,

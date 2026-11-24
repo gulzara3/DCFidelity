@@ -1,0 +1,6 @@
+# Everything needed to re-run the full experiment (scripts/run_pipeline.py or the notebook).
+# PyTorch runs the large Monte Carlo studies (Result 2 and the population study).
+# A CPU build is enough; a GPU only makes these two steps faster.
+#   CPU-only install:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch>=2.2

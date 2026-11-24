@@ -1,0 +1,860 @@
+{
+  "generated": "2026-11-23T19:07:47+00:00",
+  "config": {
+    "RUN_MODE": "full",
+    "YEAR": 2023,
+    "FREQ": "15min",
+    "DT_H": 0.25,
+    "N_SEEDS": 30,
+    "N_MC": 4000,
+    "N_POP": 400000,
+    "N_JOBS": null,
+    "SHARD_SIZE": 300,
+    "METER_CLASS": {
+      "INC": 0.5,
+      "UPS_IN": 1.0,
+      "IT": 1.0,
+      "MECH": 1.0,
+      "AUX": 2.0,
+      "HEAT": 3.0,
+      "WATER": 2.0
+    },
+    "DRIFT_PCT_PER_YR": 0.25,
+    "READ_NOISE": 0.003,
+    "EF_REL_UNC_HOURLY": 0.05,
+    "EF_REL_UNC_ANNUAL": 0.1,
+    "PUE_EDGES": [
+      1.15,
+      1.25,
+      1.35,
+      1.5,
+      1.7,
+      1.9
+    ],
+    "WUE_EDGES": [
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "GRADES": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "MASTER_SEED": 20261122,
+    "CODE_VERSION": "2026-11-24-final"
+  },
+  "config_hash": "e89f6761511f",
+  "data_sources": {
+    "esif": "excluded",
+    "frontier": "downloaded",
+    "weather_SIM-EVAP-FRA": "downloaded",
+    "weather_SIM-HYB-MAD": "downloaded",
+    "weather_SIM-LIQ-STO": "downloaded",
+    "weather_SIM-ECON-MIL": "downloaded",
+    "weather_FRONTIER": "downloaded",
+    "ef_de": "downloaded",
+    "ef_es": "downloaded",
+    "ef_it": "downloaded",
+    "ef_se": "downloaded",
+    "weather_SIM-HYB-PAR": "downloaded",
+    "ef_fr": "downloaded"
+  },
+  "SURROGATE_DATA_USED": false,
+  "facilities": {
+    "Frontier": {
+      "E_IT": 101542586.5125,
+      "E_TOT": 106805501.63125,
+      "W": NaN,
+      "PUE": 1.051829634240232,
+      "WUE": NaN,
+      "CUE": 0.39613780084574063,
+      "CUE_annualEF": 0.39776611291103925
+    },
+    "SIM-EVAP-FRA": {
+      "E_IT": 10676106.45220319,
+      "E_TOT": 13497584.684146145,
+      "W": 16569060.489391765,
+      "PUE": 1.2642797020219574,
+      "WUE": 1.5519759533657016,
+      "CUE": 0.47915628495886053,
+      "CUE_annualEF": 0.4781074865501881
+    },
+    "SIM-HYB-MAD": {
+      "E_IT": 11878348.472463615,
+      "E_TOT": 15453745.92506768,
+      "W": 2823177.1644749884,
+      "PUE": 1.301001225961046,
+      "WUE": 0.23767421632895153,
+      "CUE": 0.1998783189479854,
+      "CUE_annualEF": 0.19701879381340598
+    },
+    "SIM-LIQ-STO": {
+      "E_IT": 11434385.20507478,
+      "E_TOT": 12916898.219264755,
+      "W": 694800.7647073064,
+      "PUE": 1.1296539330800235,
+      "WUE": 0.06076415585500318,
+      "CUE": 0.04384676857363004,
+      "CUE_annualEF": 0.04407031909478105
+    },
+    "SIM-ECON-MIL": {
+      "E_IT": 11742256.090143109,
+      "E_TOT": 14667547.744910678,
+      "W": 1870154.1507087136,
+      "PUE": 1.249125179378703,
+      "WUE": 0.15926702129061818,
+      "CUE": 0.4109472508902049,
+      "CUE_annualEF": 0.4123112756697124
+    },
+    "SIM-HYB-PAR": {
+      "E_IT": 11532871.11935783,
+      "E_TOT": 14601195.966063246,
+      "W": 4728477.158936711,
+      "PUE": 1.266050388923124,
+      "WUE": 0.4100000000000001,
+      "CUE": 0.05966946708626484,
+      "CUE_annualEF": 0.060508284286547746
+    }
+  },
+  "stage_meta": {
+    "facilities": {
+      "Frontier": {
+        "E_IT": 101542586.5125,
+        "E_TOT": 106805501.6312,
+        "PUE": 1.0518,
+        "CUE": 0.3961,
+        "CUE_annualEF": 0.3978
+      },
+      "SIM-EVAP-FRA": {
+        "E_IT": 10676106.4522,
+        "E_TOT": 13497584.6841,
+        "W": 16569060.4894,
+        "PUE": 1.2643,
+        "WUE": 1.552,
+        "CUE": 0.4792,
+        "CUE_annualEF": 0.4781
+      },
+      "SIM-HYB-MAD": {
+        "E_IT": 11878348.4725,
+        "E_TOT": 15453745.9251,
+        "W": 2823177.1645,
+        "PUE": 1.301,
+        "WUE": 0.2377,
+        "CUE": 0.1999,
+        "CUE_annualEF": 0.197
+      },
+      "SIM-LIQ-STO": {
+        "E_IT": 11434385.2051,
+        "E_TOT": 12916898.2193,
+        "W": 694800.7647,
+        "PUE": 1.1297,
+        "WUE": 0.0608,
+        "CUE": 0.0438,
+        "CUE_annualEF": 0.0441
+      },
+      "SIM-ECON-MIL": {
+        "E_IT": 11742256.0901,
+        "E_TOT": 14667547.7449,
+        "W": 1870154.1507,
+        "PUE": 1.2491,
+        "WUE": 0.1593,
+        "CUE": 0.4109,
+        "CUE_annualEF": 0.4123
+      },
+      "SIM-HYB-PAR": {
+        "E_IT": 11532871.1194,
+        "E_TOT": 14601195.9661,
+        "W": 4728477.1589,
+        "PUE": 1.2661,
+        "WUE": 0.41,
+        "CUE": 0.0597,
+        "CUE_annualEF": 0.0605
+      }
+    },
+    "fig_facilities": {},
+    "result1": {
+      "max_rel_dev_A": 0.0007005676302909733,
+      "max_rel_dev_B": 0.0007005676302962825
+    },
+    "result2": {
+      "A:PUE-WUE": 0.423,
+      "A:PUE-CUE": 0.213,
+      "A:WUE-CUE": 0.091,
+      "A:u_rel(PUE) %": 1.094,
+      "A:u_rel(WUE) %": 1.565,
+      "A:u_rel(CUE) %": 5.121,
+      "B:PUE-WUE": 0.385,
+      "B:PUE-CUE": 0.051,
+      "B:WUE-CUE": 0.02,
+      "B:u_rel(PUE) %": 0.251,
+      "B:u_rel(WUE) %": 1.565,
+      "B:u_rel(CUE) %": 5.009
+    },
+    "result3": {
+      "median_abs_bias_annual_noshift_pct": 0.49715328411033544,
+      "median_abs_bias_annual_30pct_shift": 5.772310480692888,
+      "identity_max_abs_dev_pct": 4.1744385725905886e-14
+    },
+    "result4": {},
+    "grid": {
+      "tasks": 11880,
+      "rows": 336600,
+      "minutes": 24.3
+    },
+    "main_results": {
+      "MAE_PUE_B0 naive": 24.81,
+      "MAE_PUE_B1 GUM nameplate": 24.81,
+      "MAE_PUE_B2 twin, electrical only": 10.712,
+      "MAE_PUE_Proposed twin": 10.711,
+      "MAE_PUE_Proposed, flat priors": 11.091,
+      "MAE_PUE_Proposed, no alignment": 10.82,
+      "MAE_PUE_Proposed, no gross-error test": 10.903,
+      "MAE_PUE_Proposed, certificates trusted": 14.248,
+      "MAE_PUE_Proposed, thermal balance always on": 11.347,
+      "MAE_PUE_Proposed + water balance": 10.708
+    },
+    "calibration": {},
+    "response": {},
+    "ablation": {
+      "false_flag_rate_no_fault": 0.0,
+      "align_hourly_p": 6.492218150714882e-237
+    },
+    "grade_risk": {},
+    "population": {
+      "S0_PUE_wrong_pct": 15.12,
+      "S0_PUE_undecidable_pct": 19.24,
+      "twin_res": {
+        "A": 0.09633738518574664,
+        "B": 0.15493581110219246
+      }
+    },
+    "min_metering": {
+      "A_class0.2": 88.7,
+      "B_class0.2": 94.8,
+      "B + unmetered losses_class0.2": 77.7,
+      "A_class0.5": 85.3,
+      "B_class0.5": 94.3,
+      "B + unmetered losses_class0.5": 77.5,
+      "A_class1.0": 76.7,
+      "B_class1.0": 92.9,
+      "B + unmetered losses_class1.0": 77.1,
+      "A_class2.0": 56.8,
+      "B_class2.0": 88.8,
+      "B + unmetered losses_class2.0": 75.4
+    },
+    "gameU": {
+      "kendall_tau_mean": 0.9531746031746032
+    },
+    "gameM": {
+      "max_gap_shapley_vs_optimal": 0.03231630884813244,
+      "top_action_per_euro": "Hourly grid EF"
+    },
+    "gameE": {
+      "recall_single": 0.875,
+      "recall_two": 0.75,
+      "tau": 1.0
+    },
+    "provenance": {
+      "triples": 3426,
+      "reexecution": "25/25"
+    },
+    "summary": {
+      "zip": "/content/drive/MyDrive/DCFidelity/DCFidelity_outputs.zip"
+    },
+    "prevalence": {},
+    "wue_boundary": {
+      "site": "SIM-HYB-PAR",
+      "true_wue": 0.4100000000000001
+    }
+  },
+  "main_results": [
+    {
+      "Metric": "PUE",
+      "Method": "B0 naive",
+      "n": 11880,
+      "MAE": 24.809637636466,
+      "MedAE": 17.0061123260451,
+      "Bias": -7.590054557164707,
+      "RMSE": 37.94815614960312,
+      "GradeAcc": 75.4040404040404,
+      "Cov90": NaN,
+      "Cov95": NaN,
+      "Width95": NaN,
+      "CRPS": NaN
+    },
+    {
+      "Metric": "PUE",
+      "Method": "B1 GUM nameplate",
+      "n": 11880,
+      "MAE": 24.809637636466,
+      "MedAE": 17.0061123260451,
+      "Bias": -7.590054557164707,
+      "RMSE": 37.94815614960312,
+      "GradeAcc": 75.4040404040404,
+      "Cov90": 44.26767676767677,
+      "Cov95": 50.95959595959596,
+      "Width95": 35.97934405007156,
+      "CRPS": 21.16604736869908
+    },
+    {
+      "Metric": "PUE",
+      "Method": "B2 twin, electrical only",
+      "n": 11880,
+      "MAE": 10.711678691866664,
+      "MedAE": 4.213258401128295,
+      "Bias": -1.5486286454183886,
+      "RMSE": 26.751314755371137,
+      "GradeAcc": 84.85690235690235,
+      "Cov90": 86.86026936026936,
+      "Cov95": 88.57744107744108,
+      "Width95": 57.925381580795474,
+      "CRPS": 9.68695069694252
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed twin",
+      "n": 11880,
+      "MAE": 10.710550582610797,
+      "MedAE": 4.19735084791506,
+      "Bias": -1.551166754759054,
+      "RMSE": 26.74752532406081,
+      "GradeAcc": 84.82323232323232,
+      "Cov90": 87.48316498316498,
+      "Cov95": 89.45286195286195,
+      "Width95": 58.03058724771099,
+      "CRPS": 9.67990675225893
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed, flat priors",
+      "n": 11880,
+      "MAE": 11.09099113416394,
+      "MedAE": 4.785881942661274,
+      "Bias": -2.1766482091359425,
+      "RMSE": 27.033217436194025,
+      "GradeAcc": 83.72053872053871,
+      "Cov90": 89.51178451178451,
+      "Cov95": 90.72390572390572,
+      "Width95": 61.6611890825434,
+      "CRPS": 9.792406739810682
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed, no alignment",
+      "n": 11880,
+      "MAE": 10.819537501760532,
+      "MedAE": 4.2534010136295874,
+      "Bias": -1.1101262526096507,
+      "RMSE": 26.814794931716825,
+      "GradeAcc": 84.78114478114477,
+      "Cov90": 87.2138047138047,
+      "Cov95": 89.17508417508418,
+      "Width95": 58.30056661268164,
+      "CRPS": 9.768571384573669
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed, no gross-error test",
+      "n": 11880,
+      "MAE": 10.903369809277784,
+      "MedAE": 4.389288418161774,
+      "Bias": -1.7132108796327037,
+      "RMSE": 26.657919300561584,
+      "GradeAcc": 84.79797979797979,
+      "Cov90": 86.32154882154882,
+      "Cov95": 88.14814814814815,
+      "Width95": 57.4475380192366,
+      "CRPS": 9.77119997911694
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed, certificates trusted",
+      "n": 11880,
+      "MAE": 14.248345297149896,
+      "MedAE": 7.288568434872245,
+      "Bias": -2.679847088109627,
+      "RMSE": 28.88327603322642,
+      "GradeAcc": 81.96969696969697,
+      "Cov90": 80.85016835016835,
+      "Cov95": 84.85690235690235,
+      "Width95": 42.7437948537661,
+      "CRPS": 11.400628863345606
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed, thermal balance always on",
+      "n": 11880,
+      "MAE": 11.346692002674242,
+      "MedAE": 5.126564109771858,
+      "Bias": -2.759717713468344,
+      "RMSE": 26.77162610979776,
+      "GradeAcc": 84.47811447811448,
+      "Cov90": 87.46632996632997,
+      "Cov95": 89.68013468013469,
+      "Width95": 55.513507391988014,
+      "CRPS": 9.7999292272844
+    },
+    {
+      "Metric": "PUE",
+      "Method": "Proposed + water balance",
+      "n": 11880,
+      "MAE": 10.70809511893608,
+      "MedAE": 4.190083542194412,
+      "Bias": -1.5514607747835982,
+      "RMSE": 26.7465995559281,
+      "GradeAcc": 84.77272727272728,
+      "Cov90": 87.57575757575758,
+      "Cov95": 89.46969696969697,
+      "Width95": 58.05342331017927,
+      "CRPS": 9.679459431462096
+    },
+    {
+      "Metric": "WUE",
+      "Method": "B0 naive",
+      "n": 9900,
+      "MAE": 8.208316864223658,
+      "MedAE": 3.3229502794623054,
+      "Bias": 0.0168260213512176,
+      "RMSE": 15.995684609327869,
+      "GradeAcc": 96.15151515151516,
+      "Cov90": NaN,
+      "Cov95": NaN,
+      "Width95": NaN,
+      "CRPS": NaN
+    },
+    {
+      "Metric": "WUE",
+      "Method": "B1 GUM nameplate",
+      "n": 9900,
+      "MAE": 8.208316864223658,
+      "MedAE": 3.3229502794623054,
+      "Bias": 0.0168260213512176,
+      "RMSE": 15.995684609327869,
+      "GradeAcc": 96.15151515151516,
+      "Cov90": 70.32323232323232,
+      "Cov95": 77.47474747474747,
+      "Width95": 26.016065250321883,
+      "CRPS": 6.203669718549437
+    },
+    {
+      "Metric": "WUE",
+      "Method": "B2 twin, electrical only",
+      "n": 9900,
+      "MAE": 5.825076396719913,
+      "MedAE": 2.2545136940860937,
+      "Bias": -0.3832768722018214,
+      "RMSE": 10.95833269009016,
+      "GradeAcc": 98.47474747474747,
+      "Cov90": 97.83838383838383,
+      "Cov95": 99.46464646464646,
+      "Width95": 45.36574177872198,
+      "CRPS": 4.299431769939519
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed twin",
+      "n": 9900,
+      "MAE": 5.832426048131488,
+      "MedAE": 2.25432206129518,
+      "Bias": -0.3847968368494585,
+      "RMSE": 10.974258149227309,
+      "GradeAcc": 98.5050505050505,
+      "Cov90": 97.80808080808082,
+      "Cov95": 99.4949494949495,
+      "Width95": 45.38657333565008,
+      "CRPS": 4.301676042498957
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed, flat priors",
+      "n": 9900,
+      "MAE": 6.081555116830329,
+      "MedAE": 2.374429673889317,
+      "Bias": -1.8768256087828497,
+      "RMSE": 11.42953317911769,
+      "GradeAcc": 97.70707070707071,
+      "Cov90": 100.0,
+      "Cov95": 100.0,
+      "Width95": 108.79509527654356,
+      "CRPS": 7.321744643995445
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed, no alignment",
+      "n": 9900,
+      "MAE": 5.886565296718048,
+      "MedAE": 2.2480701207163167,
+      "Bias": -0.1316703460153551,
+      "RMSE": 11.08129536441859,
+      "GradeAcc": 98.51515151515152,
+      "Cov90": 97.84848484848484,
+      "Cov95": 99.45454545454544,
+      "Width95": 45.40165406257143,
+      "CRPS": 4.328418480388788
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed, no gross-error test",
+      "n": 9900,
+      "MAE": 6.080812204421947,
+      "MedAE": 2.3313645181767124,
+      "Bias": -0.3752418090462586,
+      "RMSE": 11.474865122062113,
+      "GradeAcc": 98.38383838383838,
+      "Cov90": 95.33333333333334,
+      "Cov95": 97.72727272727272,
+      "Width95": 38.61262916795946,
+      "CRPS": 4.404171374189659
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed, certificates trusted",
+      "n": 9900,
+      "MAE": 6.305468962563711,
+      "MedAE": 2.66157840277087,
+      "Bias": -0.7380485509350165,
+      "RMSE": 11.68321297503777,
+      "GradeAcc": 97.25252525252526,
+      "Cov90": 91.23232323232322,
+      "Cov95": 96.3939393939394,
+      "Width95": 35.19354587596434,
+      "CRPS": 4.453847714252327
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed, thermal balance always on",
+      "n": 9900,
+      "MAE": 5.796825533512722,
+      "MedAE": 2.131055987880797,
+      "Bias": -1.7673365927385067,
+      "RMSE": 11.235797368315628,
+      "GradeAcc": 98.31313131313132,
+      "Cov90": 97.5050505050505,
+      "Cov95": 99.45454545454544,
+      "Width95": 40.89766035230373,
+      "CRPS": 4.273308834712344
+    },
+    {
+      "Metric": "WUE",
+      "Method": "Proposed + water balance",
+      "n": 9900,
+      "MAE": 5.890912414159919,
+      "MedAE": 2.246103823954529,
+      "Bias": -0.5657950711267584,
+      "RMSE": 10.997589822544088,
+      "GradeAcc": 97.5858585858586,
+      "Cov90": 97.70707070707071,
+      "Cov95": 99.16161616161617,
+      "Width95": 46.1848443110191,
+      "CRPS": 4.34467962952876
+    },
+    {
+      "Metric": "CUE",
+      "Method": "B0 naive",
+      "n": 11880,
+      "MAE": 12.23251717910541,
+      "MedAE": 6.616524906443918,
+      "Bias": -1.4619554856807464,
+      "RMSE": 18.48967458090567,
+      "GradeAcc": NaN,
+      "Cov90": NaN,
+      "Cov95": NaN,
+      "Width95": NaN,
+      "CRPS": NaN
+    },
+    {
+      "Metric": "CUE",
+      "Method": "B1 GUM nameplate",
+      "n": 11880,
+      "MAE": 12.23251717910541,
+      "MedAE": 6.616524906443918,
+      "Bias": -1.4619554856807464,
+      "RMSE": 18.48967458090567,
+      "GradeAcc": NaN,
+      "Cov90": 84.72222222222221,
+      "Cov95": 90.6818181818182,
+      "Width95": 52.24742543688936,
+      "CRPS": 8.74918443290577
+    },
+    {
+      "Metric": "CUE",
+      "Method": "B2 twin, electrical only",
+      "n": 11880,
+      "MAE": 11.26880842868584,
+      "MedAE": 5.962372220467138,
+      "Bias": -0.43612825395793,
+      "RMSE": 17.128508881418114,
+      "GradeAcc": NaN,
+      "Cov90": 88.77946127946129,
+      "Cov95": 93.65319865319866,
+      "Width95": 53.31768510315556,
+      "CRPS": 8.031812223155448
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed twin",
+      "n": 11880,
+      "MAE": 11.268779428280126,
+      "MedAE": 5.997745717578478,
+      "Bias": -0.3948417550082896,
+      "RMSE": 17.130003704925038,
+      "GradeAcc": NaN,
+      "Cov90": 88.70370370370371,
+      "Cov95": 93.74579124579124,
+      "Width95": 53.33765014109238,
+      "CRPS": 8.03184328232316
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed, flat priors",
+      "n": 11880,
+      "MAE": 11.276677302317973,
+      "MedAE": 5.979083067923937,
+      "Bias": -0.5026296882125919,
+      "RMSE": 17.13146076723168,
+      "GradeAcc": NaN,
+      "Cov90": 88.92255892255892,
+      "Cov95": 93.66161616161617,
+      "Width95": 53.52566500707437,
+      "CRPS": 8.034086867495375
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed, no alignment",
+      "n": 11880,
+      "MAE": 11.281067710133511,
+      "MedAE": 5.938384196060596,
+      "Bias": -0.2928564818975371,
+      "RMSE": 17.14891936795956,
+      "GradeAcc": NaN,
+      "Cov90": 88.70370370370371,
+      "Cov95": 93.67845117845118,
+      "Width95": 53.38211607444084,
+      "CRPS": 8.038232505676184
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed, no gross-error test",
+      "n": 11880,
+      "MAE": 11.27214180463545,
+      "MedAE": 5.984098113275511,
+      "Bias": -0.4327160240714499,
+      "RMSE": 17.131673723214906,
+      "GradeAcc": NaN,
+      "Cov90": 88.77104377104376,
+      "Cov95": 93.78787878787878,
+      "Width95": 53.28777550709117,
+      "CRPS": 8.033325887909609
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed, certificates trusted",
+      "n": 11880,
+      "MAE": 11.416891554715646,
+      "MedAE": 6.12658391863384,
+      "Bias": -0.5614362864663862,
+      "RMSE": 17.333764089250376,
+      "GradeAcc": NaN,
+      "Cov90": 87.96296296296296,
+      "Cov95": 93.03030303030305,
+      "Width95": 52.63816983618848,
+      "CRPS": 8.137564010572449
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed, thermal balance always on",
+      "n": 11880,
+      "MAE": 11.27741378874736,
+      "MedAE": 5.975831607424653,
+      "Bias": -0.6704485008702682,
+      "RMSE": 17.11596338563004,
+      "GradeAcc": NaN,
+      "Cov90": 88.57744107744108,
+      "Cov95": 93.5942760942761,
+      "Width95": 53.16370631950079,
+      "CRPS": 8.035791440692337
+    },
+    {
+      "Metric": "CUE",
+      "Method": "Proposed + water balance",
+      "n": 11880,
+      "MAE": 11.266235103767208,
+      "MedAE": 5.995183850102171,
+      "Bias": -0.3891166273920428,
+      "RMSE": 17.12722523380372,
+      "GradeAcc": NaN,
+      "Cov90": 88.79629629629629,
+      "Cov95": 93.77946127946127,
+      "Width95": 53.34226864988672,
+      "CRPS": 8.029095477123043
+    }
+  ],
+  "population": [
+    {
+      "Scenario": "S0 current practice",
+      "Metric": "PUE",
+      "wrong": 15.122000000000002,
+      "consumer": 11.03,
+      "producer": 4.0920000000000005,
+      "undecidable": 19.239750000000004,
+      "cover95": 38.74700000000001
+    },
+    {
+      "Scenario": "S0 current practice",
+      "Metric": "WUE",
+      "wrong": 4.03899721448468,
+      "consumer": 2.0081699564180138,
+      "producer": 2.0308272580666658,
+      "undecidable": 11.960389705588357,
+      "cover95": 82.05674987671763
+    },
+    {
+      "Scenario": "S1 recalibrated class-0.5 meters",
+      "Metric": "PUE",
+      "wrong": 11.381750000000002,
+      "consumer": 9.15175,
+      "producer": 2.23,
+      "undecidable": 11.012,
+      "cover95": 39.847
+    },
+    {
+      "Scenario": "S1 recalibrated class-0.5 meters",
+      "Metric": "WUE",
+      "wrong": 3.196678706134798,
+      "consumer": 1.5910090495928348,
+      "producer": 1.6056696565419626,
+      "undecidable": 10.948141434873586,
+      "cover95": 87.87367887939651
+    },
+    {
+      "Scenario": "S2 S1 + digital twin",
+      "Metric": "PUE",
+      "wrong": 5.67425,
+      "consumer": 2.8252500000000005,
+      "producer": 2.849,
+      "undecidable": 23.484500000000004,
+      "cover95": 95.12575
+    },
+    {
+      "Scenario": "S2 S1 + digital twin",
+      "Metric": "WUE",
+      "wrong": 2.7955111887086668,
+      "consumer": 1.4037531153789766,
+      "producer": 1.3917580733296904,
+      "undecidable": 11.495581826178512,
+      "cover95": 94.92676360437684
+    },
+    {
+      "Scenario": "S3 S2 + guarded acceptance",
+      "Metric": "PUE",
+      "wrong": 11.875750000000002,
+      "consumer": 0.14225,
+      "producer": 11.7335,
+      "undecidable": 23.513250000000003,
+      "cover95": 95.10750000000002
+    },
+    {
+      "Scenario": "S3 S2 + guarded acceptance",
+      "Metric": "WUE",
+      "wrong": 5.8425850648398665,
+      "consumer": 0.0849648811824446,
+      "producer": 5.757620183657421,
+      "undecidable": 11.515573562927322,
+      "cover95": 94.94508936306326
+    }
+  ],
+  "realistic_prevalence": [
+    {
+      "Fault_prevalence": "30%",
+      "Comparison": "P vs B0",
+      "MAE_ratio": 0.3273338839583439,
+      "CI_low": 0.316012916995673,
+      "CI_high": 0.3390126171485582
+    },
+    {
+      "Fault_prevalence": "30%",
+      "Comparison": "P vs B2",
+      "MAE_ratio": 0.9984645858266884,
+      "CI_low": 0.9969821241177486,
+      "CI_high": 0.9999151370780862
+    },
+    {
+      "Fault_prevalence": "30%",
+      "Comparison": "P vs P-cert",
+      "MAE_ratio": 0.6943035093725136,
+      "CI_low": 0.6814960208410712,
+      "CI_high": 0.7075199895085227
+    },
+    {
+      "Fault_prevalence": "30%",
+      "Comparison": "P vs P-flat",
+      "MAE_ratio": 0.9352272327770852,
+      "CI_low": 0.9289693602298678,
+      "CI_high": 0.9412637694361724
+    },
+    {
+      "Fault_prevalence": "30%",
+      "Comparison": "P vs P-heat",
+      "MAE_ratio": 0.8691963763290116,
+      "CI_low": 0.8612347753795326,
+      "CI_high": 0.8770531830233878
+    },
+    {
+      "Fault_prevalence": "30%",
+      "Comparison": "P vs P-water",
+      "MAE_ratio": 0.9999312550864106,
+      "CI_low": 0.9985758073508888,
+      "CI_high": 1.0013439227537175
+    },
+    {
+      "Fault_prevalence": "design (97%)",
+      "Comparison": "P vs B0",
+      "MAE_ratio": 0.4317092711933883,
+      "CI_low": 0.4189214857978309,
+      "CI_high": 0.4443562249476508
+    },
+    {
+      "Fault_prevalence": "design (97%)",
+      "Comparison": "P vs B2",
+      "MAE_ratio": 0.9998946841771196,
+      "CI_low": 0.999171938164656,
+      "CI_high": 1.0006695580925982
+    },
+    {
+      "Fault_prevalence": "design (97%)",
+      "Comparison": "P vs P-cert",
+      "MAE_ratio": 0.7517048723372274,
+      "CI_low": 0.7415775120272371,
+      "CI_high": 0.7619018938093629
+    },
+    {
+      "Fault_prevalence": "design (97%)",
+      "Comparison": "P vs P-flat",
+      "MAE_ratio": 0.9656982367985796,
+      "CI_low": 0.9608509028435144,
+      "CI_high": 0.970135857862076
+    },
+    {
+      "Fault_prevalence": "design (97%)",
+      "Comparison": "P vs P-heat",
+      "MAE_ratio": 0.9439359577299252,
+      "CI_low": 0.9388294265000612,
+      "CI_high": 0.9488158074630864
+    },
+    {
+      "Fault_prevalence": "design (97%)",
+      "Comparison": "P vs P-water",
+      "MAE_ratio": 1.000229309101894,
+      "CI_low": 0.999508630294648,
+      "CI_high": 1.000957655608943
+    }
+  ]
+}

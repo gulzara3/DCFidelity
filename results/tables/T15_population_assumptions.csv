@@ -1,0 +1,21 @@
+Assumption,Value
+pue_median_minus1,0.32
+pue_sigma,0.45
+wue_median,0.4
+wue_sigma,0.85
+dry_share,0.25
+share_A,0.5
+it_mix,"(0.2, 0.5, 0.3)"
+inc_mix,"(0.7, 0.3)"
+over_mix,"(0.6, 0.4)"
+water_mix,"(0.7, 0.3)"
+age_max,6.0
+drift,0.0025
+fault_rate,0.1
+fault_lo,0.02
+fault_hi,0.05
+gap_mean,0.05
+dist_lo,0.005
+dist_hi,0.02
+twin_residual_fraction_A (from grid),0.096
+twin_residual_fraction_B (from grid),0.155

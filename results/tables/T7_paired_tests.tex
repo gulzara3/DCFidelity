@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering\small
+\caption{Paired comparison of absolute errors: MAE ratio of the proposed twin to each method, bootstrap 95% CI, Wilcoxon signed-rank p-value with Holm correction.}
+\label{tab:T7_paired_tests}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Metric & Comparison & n & MAE\_ratio & CI\_low & CI\_high & First\_better\_pct & p\_value & p\_holm \\
+\midrule
+PUE & P vs B0 & 11880 & 0.4317 & 0.4181 & 0.4451 & 81.02 & 0 & 0 \\
+PUE & P vs B1 & 11880 & 0.4317 & 0.4181 & 0.4451 & 81.02 & 0 & 0 \\
+PUE & P vs B2 & 11880 & 0.9999 & 0.9991 & 1.001 & 51.72 & 0.1999 & 1 \\
+PUE & P vs P-flat & 11880 & 0.9657 & 0.9607 & 0.97 & 57.74 & 1.538e-117 & 3.23e-116 \\
+PUE & P vs P-noalign & 11880 & 0.9899 & 0.9864 & 0.9931 & 49.92 & 0.7123 & 1 \\
+PUE & P vs P-norobust & 11880 & 0.9823 & 0.9781 & 0.9879 & 53.19 & 4.484e-12 & 6.726e-11 \\
+PUE & P vs P-cert & 11880 & 0.7517 & 0.7408 & 0.7624 & 66.02 & 0 & 0 \\
+PUE & P vs P-heat & 11880 & 0.9439 & 0.9388 & 0.949 & 58.1 & 2.95e-126 & 6.489e-125 \\
+PUE & P vs P-water & 11880 & 1 & 0.9995 & 1.001 & 49.94 & 0.5295 & 1 \\
+WUE & P vs B0 & 9900 & 0.7106 & 0.6905 & 0.7317 & 60.51 & 2.918e-145 & 7.002e-144 \\
+WUE & P vs B1 & 9900 & 0.7106 & 0.6905 & 0.7317 & 60.51 & 2.918e-145 & 7.002e-144 \\
+WUE & P vs B2 & 9900 & 1.001 & 0.9998 & 1.003 & 49.7 & 0.3461 & 1 \\
+WUE & P vs P-flat & 9900 & 0.959 & 0.9403 & 0.9781 & 51.69 & 4.076e-06 & 5.299e-05 \\
+WUE & P vs P-noalign & 9900 & 0.9908 & 0.9862 & 0.9955 & 50.49 & 0.7688 & 1 \\
+WUE & P vs P-norobust & 9900 & 0.9592 & 0.952 & 0.9667 & 54.55 & 7.532e-27 & 1.356e-25 \\
+WUE & P vs P-cert & 9900 & 0.925 & 0.9037 & 0.946 & 53.96 & 3.396e-18 & 5.774e-17 \\
+WUE & P vs P-heat & 9900 & 1.006 & 0.9942 & 1.018 & 49.46 & 0.2329 & 1 \\
+WUE & P vs P-water & 9900 & 0.9901 & 0.9873 & 0.993 & 51.93 & 1.416e-09 & 1.982e-08 \\
+CUE & P vs B0 & 11880 & 0.9212 & 0.9121 & 0.9293 & 56.22 & 5.89e-67 & 1.178e-65 \\
+CUE & P vs B1 & 11880 & 0.9212 & 0.9121 & 0.9293 & 56.22 & 5.89e-67 & 1.178e-65 \\
+CUE & P vs B2 & 11880 & 1 & 0.9992 & 1.001 & 50.65 & 0.5493 & 1 \\
+CUE & P vs P-flat & 11880 & 0.9993 & 0.998 & 1.001 & 50.9 & 0.09322 & 1 \\
+CUE & P vs P-noalign & 11880 & 0.9989 & 0.9976 & 1 & 50.35 & 0.4599 & 1 \\
+CUE & P vs P-norobust & 11880 & 0.9997 & 0.9985 & 1.001 & 49.53 & 0.3487 & 1 \\
+CUE & P vs P-cert & 11880 & 0.987 & 0.9834 & 0.9902 & 52.72 & 8.943e-14 & 1.431e-12 \\
+CUE & P vs P-heat & 11880 & 0.9992 & 0.9977 & 1.001 & 51.19 & 0.02958 & 0.355 \\
+CUE & P vs P-water & 11880 & 1 & 0.9995 & 1.001 & 49.75 & 0.4302 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,17 @@
+# CQ3. Which source dominates the uncertainty of each estimate?
+# Purpose: targeted improvement. Returns the player with the largest Shapley variance share.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX dcf:  <https://w3id.org/dcfidelity/ns#>
+
+SELECT ?estimate ?player ?sharePct WHERE {
+  ?estimate dcf:hasAttribution ?a .
+  ?a dcf:player ?player ;
+     dcf:shareOfVariancePct ?sharePct .
+  FILTER NOT EXISTS {
+    ?estimate dcf:hasAttribution ?b .
+    ?b dcf:shareOfVariancePct ?s2 .
+    FILTER(?s2 > ?sharePct)
+  }
+}

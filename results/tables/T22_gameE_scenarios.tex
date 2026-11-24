@@ -1,0 +1,91 @@
+\begin{table}[t]
+\centering\small
+\caption{Game E scenarios with known faulty meters.}
+\label{tab:T22_gameE_scenarios}
+\begin{tabular}{rllrllrrrr}
+\toprule
+scenario & facility & topology & n\_faults & targets & kind & shapley\_hit & single\_hit & loo\_hit & shapley\_share \\
+\midrule
+0 & Frontier & B & 1 & MECH & drift & True & True & True & 1.000 \\
+1 & SIM-EVAP-FRA & B & 2 & IT,UPS\_IN & drift+drift & True & True & True & 1.000 \\
+2 & SIM-HYB-MAD & B & 1 & MECH & bias & True & True & True & 1.000 \\
+3 & SIM-LIQ-STO & A & 2 & MECH,UPS\_IN & bias+drift & False & False & False & 0.000 \\
+4 & SIM-ECON-MIL & B & 1 & MECH & bias & True & True & True & 1.000 \\
+5 & SIM-HYB-PAR & B & 2 & MECH,IT & drift+bias & True & True & True & 1.000 \\
+6 & Frontier & B & 1 & IT & drift & True & True & True & 1.000 \\
+7 & SIM-EVAP-FRA & A & 2 & UPS\_IN,IT & bias+drift & False & False & False & 1.000 \\
+8 & SIM-HYB-MAD & B & 1 & IT & drift & True & True & True & 1.000 \\
+9 & SIM-LIQ-STO & A & 2 & IT,UPS\_IN & drift+bias & False & False & False & 1.000 \\
+10 & SIM-ECON-MIL & A & 1 & IT & drift & True & True & True & 1.000 \\
+11 & SIM-HYB-PAR & B & 2 & IT,MECH & drift+drift & True & True & True & 1.000 \\
+12 & Frontier & B & 1 & MECH & bias & True & True & True & 1.000 \\
+13 & SIM-EVAP-FRA & A & 2 & MECH,INC & drift+drift & False & False & False & 1.000 \\
+14 & SIM-HYB-MAD & A & 1 & UPS\_IN & bias & False & False & False & 0.000 \\
+15 & SIM-LIQ-STO & A & 2 & IT,INC & drift+bias & True & True & True & 1.000 \\
+16 & SIM-ECON-MIL & A & 1 & INC & bias & True & True & True & 1.000 \\
+17 & SIM-HYB-PAR & B & 2 & MECH,UPS\_IN & bias+drift & True & True & True & 1.000 \\
+18 & Frontier & B & 1 & IT & bias & True & True & True & 1.000 \\
+19 & SIM-EVAP-FRA & B & 2 & UPS\_IN,IT & drift+bias & True & True & True & 1.000 \\
+20 & SIM-HYB-MAD & A & 1 & IT & drift & True & True & True & 1.000 \\
+21 & SIM-LIQ-STO & A & 2 & INC,IT & bias+drift & True & True & True & 1.000 \\
+22 & SIM-ECON-MIL & B & 1 & IT & drift & True & True & True & 1.000 \\
+23 & SIM-HYB-PAR & B & 2 & MECH,IT & drift+drift & True & True & True & 1.000 \\
+24 & Frontier & B & 1 & MECH & bias & True & True & True & 1.000 \\
+25 & SIM-EVAP-FRA & B & 2 & UPS\_IN,MECH & drift+drift & True & True & True & 1.000 \\
+26 & SIM-HYB-MAD & A & 1 & UPS\_IN & bias & False & False & False & 0.000 \\
+27 & SIM-LIQ-STO & B & 2 & IT,MECH & drift+bias & True & True & True & 1.000 \\
+28 & SIM-ECON-MIL & A & 1 & IT & bias & True & True & True & 1.000 \\
+29 & SIM-HYB-PAR & A & 2 & INC,UPS\_IN & bias+bias & True & True & True & 1.000 \\
+30 & Frontier & A & 1 & INC & drift & True & True & True & 1.000 \\
+31 & SIM-EVAP-FRA & A & 2 & IT,MECH & drift+drift & False & False & False & 1.000 \\
+32 & SIM-HYB-MAD & B & 1 & IT & drift & True & True & True & 1.000 \\
+33 & SIM-LIQ-STO & B & 2 & MECH,IT & bias+bias & True & True & True & 1.000 \\
+34 & SIM-ECON-MIL & B & 1 & UPS\_IN & drift & True & True & True & 1.000 \\
+35 & SIM-HYB-PAR & B & 2 & UPS\_IN,IT & drift+drift & True & True & True & 1.000 \\
+36 & Frontier & A & 1 & INC & drift & True & True & True & 1.000 \\
+37 & SIM-EVAP-FRA & B & 2 & UPS\_IN,IT & bias+bias & True & True & True & 1.000 \\
+38 & SIM-HYB-MAD & A & 1 & IT & bias & True & True & True & 1.000 \\
+39 & SIM-LIQ-STO & A & 2 & INC,UPS\_IN & drift+bias & True & True & True & 1.000 \\
+40 & SIM-ECON-MIL & A & 1 & INC & drift & True & True & True & 1.000 \\
+41 & SIM-HYB-PAR & B & 2 & IT,UPS\_IN & bias+drift & True & True & True & 1.000 \\
+42 & Frontier & A & 1 & IT & bias & True & True & True & 1.000 \\
+43 & SIM-EVAP-FRA & B & 2 & UPS\_IN,IT & drift+drift & True & True & True & 1.000 \\
+44 & SIM-HYB-MAD & B & 1 & UPS\_IN & drift & True & True & True & 1.000 \\
+45 & SIM-LIQ-STO & A & 2 & INC,UPS\_IN & bias+bias & True & True & True & 1.000 \\
+46 & SIM-ECON-MIL & B & 1 & IT & drift & True & True & True & 1.000 \\
+47 & SIM-HYB-PAR & A & 2 & IT,UPS\_IN & drift+bias & False & False & False & 1.000 \\
+48 & Frontier & B & 1 & MECH & bias & True & True & True & 1.000 \\
+49 & SIM-EVAP-FRA & B & 2 & IT,UPS\_IN & bias+bias & True & True & True & 1.000 \\
+50 & SIM-HYB-MAD & B & 1 & MECH & bias & True & True & True & 1.000 \\
+51 & SIM-LIQ-STO & B & 2 & IT,MECH & drift+drift & True & True & True & 1.000 \\
+52 & SIM-ECON-MIL & A & 1 & MECH & drift & False & False & False & 0.000 \\
+53 & SIM-HYB-PAR & B & 2 & UPS\_IN,IT & bias+bias & True & True & True & 1.000 \\
+54 & Frontier & B & 1 & IT & drift & True & True & True & 1.000 \\
+55 & SIM-EVAP-FRA & A & 2 & INC,UPS\_IN & bias+bias & True & True & True & 1.000 \\
+56 & SIM-HYB-MAD & A & 1 & MECH & drift & False & False & False & 0.000 \\
+57 & SIM-LIQ-STO & A & 2 & MECH,UPS\_IN & bias+drift & False & False & False & 0.000 \\
+58 & SIM-ECON-MIL & B & 1 & IT & drift & True & True & True & 1.000 \\
+59 & SIM-HYB-PAR & A & 2 & IT,UPS\_IN & drift+bias & False & False & False & 1.000 \\
+60 & Frontier & A & 1 & IT & drift & True & True & True & 1.000 \\
+61 & SIM-EVAP-FRA & B & 2 & MECH,IT & bias+drift & True & True & True & 1.000 \\
+62 & SIM-HYB-MAD & B & 1 & UPS\_IN & drift & True & True & True & 1.000 \\
+63 & SIM-LIQ-STO & B & 2 & IT,MECH & bias+drift & True & True & True & 1.000 \\
+64 & SIM-ECON-MIL & B & 1 & MECH & bias & True & True & True & 1.000 \\
+65 & SIM-HYB-PAR & A & 2 & IT,UPS\_IN & drift+bias & False & False & False & 1.000 \\
+66 & Frontier & B & 1 & MECH & bias & True & True & True & 1.000 \\
+67 & SIM-EVAP-FRA & B & 2 & IT,MECH & drift+bias & True & True & True & 1.000 \\
+68 & SIM-HYB-MAD & B & 1 & IT & bias & True & True & True & 1.000 \\
+69 & SIM-LIQ-STO & A & 2 & INC,MECH & drift+drift & False & False & False & 1.000 \\
+70 & SIM-ECON-MIL & A & 1 & UPS\_IN & drift & False & False & False & 0.000 \\
+71 & SIM-HYB-PAR & B & 2 & IT,MECH & bias+bias & True & True & True & 1.000 \\
+72 & Frontier & B & 1 & MECH & drift & True & True & True & 1.000 \\
+73 & SIM-EVAP-FRA & B & 2 & UPS\_IN,MECH & bias+drift & True & True & True & 1.000 \\
+74 & SIM-HYB-MAD & A & 1 & INC & bias & True & True & True & 1.000 \\
+75 & SIM-LIQ-STO & A & 2 & IT,INC & bias+drift & True & True & True & 1.000 \\
+76 & SIM-ECON-MIL & A & 1 & IT & drift & True & True & True & 1.000 \\
+77 & SIM-HYB-PAR & B & 2 & MECH,UPS\_IN & drift+drift & True & True & True & 1.000 \\
+78 & Frontier & B & 1 & IT & drift & True & True & True & 1.000 \\
+79 & SIM-EVAP-FRA & B & 2 & MECH,UPS\_IN & drift+bias & True & True & True & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

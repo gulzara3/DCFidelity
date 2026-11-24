@@ -1,0 +1,41 @@
+\begin{table}[t]
+\centering\small
+\caption{Pooled accuracy and calibration over all facilities, topologies, faults and seeds (errors in milli-units).}
+\label{tab:T6_main_results}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Metric & Method & n & MAE & MedAE & Bias & RMSE & GradeAcc & Cov90 & Cov95 & Width95 & CRPS \\
+\midrule
+PUE & B0 naive & 11880 & 24.81 & 17.01 & -7.59 & 37.95 & 75.40 & NaN & NaN & NaN & NaN \\
+PUE & B1 GUM nameplate & 11880 & 24.81 & 17.01 & -7.59 & 37.95 & 75.40 & 44.27 & 50.96 & 35.98 & 21.17 \\
+PUE & B2 twin, electrical only & 11880 & 10.71 & 4.21 & -1.55 & 26.75 & 84.86 & 86.86 & 88.58 & 57.93 & 9.69 \\
+PUE & Proposed twin & 11880 & 10.71 & 4.20 & -1.55 & 26.75 & 84.82 & 87.48 & 89.45 & 58.03 & 9.68 \\
+PUE & Proposed, flat priors & 11880 & 11.09 & 4.79 & -2.18 & 27.03 & 83.72 & 89.51 & 90.72 & 61.66 & 9.79 \\
+PUE & Proposed, no alignment & 11880 & 10.82 & 4.25 & -1.11 & 26.81 & 84.78 & 87.21 & 89.18 & 58.30 & 9.77 \\
+PUE & Proposed, no gross-error test & 11880 & 10.90 & 4.39 & -1.71 & 26.66 & 84.80 & 86.32 & 88.15 & 57.45 & 9.77 \\
+PUE & Proposed, certificates trusted & 11880 & 14.25 & 7.29 & -2.68 & 28.88 & 81.97 & 80.85 & 84.86 & 42.74 & 11.40 \\
+PUE & Proposed, thermal balance always on & 11880 & 11.35 & 5.13 & -2.76 & 26.77 & 84.48 & 87.47 & 89.68 & 55.51 & 9.80 \\
+PUE & Proposed + water balance & 11880 & 10.71 & 4.19 & -1.55 & 26.75 & 84.77 & 87.58 & 89.47 & 58.05 & 9.68 \\
+WUE & B0 naive & 9900 & 8.21 & 3.32 & 0.02 & 16.00 & 96.15 & NaN & NaN & NaN & NaN \\
+WUE & B1 GUM nameplate & 9900 & 8.21 & 3.32 & 0.02 & 16.00 & 96.15 & 70.32 & 77.47 & 26.02 & 6.20 \\
+WUE & B2 twin, electrical only & 9900 & 5.83 & 2.25 & -0.38 & 10.96 & 98.47 & 97.84 & 99.46 & 45.37 & 4.30 \\
+WUE & Proposed twin & 9900 & 5.83 & 2.25 & -0.38 & 10.97 & 98.51 & 97.81 & 99.49 & 45.39 & 4.30 \\
+WUE & Proposed, flat priors & 9900 & 6.08 & 2.37 & -1.88 & 11.43 & 97.71 & 100.00 & 100.00 & 108.80 & 7.32 \\
+WUE & Proposed, no alignment & 9900 & 5.89 & 2.25 & -0.13 & 11.08 & 98.52 & 97.85 & 99.45 & 45.40 & 4.33 \\
+WUE & Proposed, no gross-error test & 9900 & 6.08 & 2.33 & -0.38 & 11.47 & 98.38 & 95.33 & 97.73 & 38.61 & 4.40 \\
+WUE & Proposed, certificates trusted & 9900 & 6.31 & 2.66 & -0.74 & 11.68 & 97.25 & 91.23 & 96.39 & 35.19 & 4.45 \\
+WUE & Proposed, thermal balance always on & 9900 & 5.80 & 2.13 & -1.77 & 11.24 & 98.31 & 97.51 & 99.45 & 40.90 & 4.27 \\
+WUE & Proposed + water balance & 9900 & 5.89 & 2.25 & -0.57 & 11.00 & 97.59 & 97.71 & 99.16 & 46.18 & 4.34 \\
+CUE & B0 naive & 11880 & 12.23 & 6.62 & -1.46 & 18.49 & NaN & NaN & NaN & NaN & NaN \\
+CUE & B1 GUM nameplate & 11880 & 12.23 & 6.62 & -1.46 & 18.49 & NaN & 84.72 & 90.68 & 52.25 & 8.75 \\
+CUE & B2 twin, electrical only & 11880 & 11.27 & 5.96 & -0.44 & 17.13 & NaN & 88.78 & 93.65 & 53.32 & 8.03 \\
+CUE & Proposed twin & 11880 & 11.27 & 6.00 & -0.39 & 17.13 & NaN & 88.70 & 93.75 & 53.34 & 8.03 \\
+CUE & Proposed, flat priors & 11880 & 11.28 & 5.98 & -0.50 & 17.13 & NaN & 88.92 & 93.66 & 53.53 & 8.03 \\
+CUE & Proposed, no alignment & 11880 & 11.28 & 5.94 & -0.29 & 17.15 & NaN & 88.70 & 93.68 & 53.38 & 8.04 \\
+CUE & Proposed, no gross-error test & 11880 & 11.27 & 5.98 & -0.43 & 17.13 & NaN & 88.77 & 93.79 & 53.29 & 8.03 \\
+CUE & Proposed, certificates trusted & 11880 & 11.42 & 6.13 & -0.56 & 17.33 & NaN & 87.96 & 93.03 & 52.64 & 8.14 \\
+CUE & Proposed, thermal balance always on & 11880 & 11.28 & 5.98 & -0.67 & 17.12 & NaN & 88.58 & 93.59 & 53.16 & 8.04 \\
+CUE & Proposed + water balance & 11880 & 11.27 & 6.00 & -0.39 & 17.13 & NaN & 88.80 & 93.78 & 53.34 & 8.03 \\
+\bottomrule
+\end{tabular}
+\end{table}
