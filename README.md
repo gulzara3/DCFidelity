@@ -148,7 +148,7 @@ The paper is under review. Until it is published, please cite it as:
 
 ```bibtex
 @unpublished{alam2026dcfidelity,
-  author = {Alam, Gulzar},
+  author = {Alam, Gulzar; Roman, Muhammad},
   title  = {Measurement uncertainty and decision-sufficient metering for data centre sustainability
             ratings: a provenance-aware digital twin for {PUE}, {WUE} and {CUE}},
   year   = {2026},
